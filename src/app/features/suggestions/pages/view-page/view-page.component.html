@@ -64,17 +64,39 @@
 
           <mat-card-content>
             <div class="hp-list" *ngIf="highPriority$ | async as hp; else nohp">
-              <div class="hp-item" *ngFor="let e of hp">
-                <div class="avatar">{{ e.name[0] }}</div>
-                <div class="meta">
-                  <div class="name">{{ e.name }}</div>
-                  <div class="dept">{{ e.dept }}</div>
-                </div>
-                <div class="count">
-                  <mat-chip appearance="filled" color="warn">{{ e.count }} high</mat-chip>
-                </div>
-              </div>
-            </div>
+  <!-- Show only 4 when collapsed -->
+  <div class="hp-item" *ngFor="let e of (hp | slice:0:(hpExpanded ? hp.length : 2))">
+    <div class="avatar">{{ e.name[0] }}</div>
+    <div class="meta">
+      <div class="name">{{ e.name }}</div>
+      <div class="dept">{{ e.dept }}</div>
+    </div>
+    <div class="count">
+      <mat-chip appearance="filled" color="warn">{{ e.count }} high</mat-chip>
+    </div>
+  </div>
+
+  <!-- “More” indicator + expand/collapse control -->
+  <div class="hp-more-row" *ngIf="!hpExpanded && hp.length > 2">
+    <div class="hp-more-indicator">
+      <mat-icon>chevron_right</mat-icon>
+      <span>{{ hp.length - 2 }} more</span>
+    </div>
+    <button mat-stroked-button class="hp-toggle" (click)="hpExpanded = true">
+      View all
+      <mat-icon>expand_more</mat-icon>
+    </button>
+  </div>
+
+  <div class="hp-more-row" *ngIf="hpExpanded && hp.length > 4">
+    <span class="hp-expanded-label">Showing all {{ hp.length }}</span>
+    <button mat-stroked-button class="hp-toggle" (click)="hpExpanded = false">
+      Collapse
+      <mat-icon>expand_less</mat-icon>
+    </button>
+  </div>
+</div>
+
 
             <ng-template #nohp>
               <div class="empty">No high priority items.</div>

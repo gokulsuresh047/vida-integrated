@@ -1,7 +1,21 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
+import { PageEvent } from '@angular/material/paginator';
 import { SuggestionsFacadeService } from '../../state/suggestions-facade.service';
 
-export type SuggestionStatus =  | 'pending'  | 'in_progress'  | 'completed'  | 'dismissed'  | 'overdue';
+export type SuggestionStatus =
+  | 'pending'
+  | 'in_progress'
+  | 'completed'
+  | 'dismissed'
+  | 'overdue';
 
 export type SuggestionPriority = 'low' | 'medium' | 'high';
 
@@ -27,7 +41,7 @@ export interface SuggestionRow {
   styleUrls: ['./suggestions-table.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SuggestionsTableComponent {
+export class SuggestionsTableComponent implements OnChanges {
   // Table input/output
   @Input() rows: SuggestionRow[] = [];
   @Output() rowClick = new EventEmitter<SuggestionRow>();
@@ -44,32 +58,69 @@ export class SuggestionsTableComponent {
     'dateUpdated',
   ];
 
-  // Selection state (row ids)
+  // Selection state (row ids) — persists across pages
   readonly selection = new Set<string>();
 
-  constructor(private facade: SuggestionsFacadeService) {
-    console.log(this.rows);
+  // Pagination state
+  pageSizeOptions = [10, 25, 50, 100];
+  pageSize = 10;
+  pageIndex = 0;
+
+  constructor(private facade: SuggestionsFacadeService) {}
+
+  ngOnChanges(_: SimpleChanges): void {
+    // Clamp page index when data changes (e.g., filter or shrink)
+    const maxPageIndex = Math.max(
+      0,
+      Math.ceil(this.rows.length / this.pageSize) - 1
+    );
+    if (this.pageIndex > maxPageIndex) this.pageIndex = maxPageIndex;
   }
 
-  // Selection helpers
+  // Current page slice (dataSource for the table)
+  get pagedRows(): SuggestionRow[] {
+    const start = this.pageIndex * this.pageSize;
+    return this.rows.slice(start, start + this.pageSize);
+  }
+
+  // Paginator event
+  onPage(e: PageEvent) {
+    this.pageIndex = e.pageIndex;
+    this.pageSize = e.pageSize;
+  }
+
+  // ===== Selection helpers (operate on the VISIBLE PAGE for header checkbox) =====
+  private pageSelectedCount(): number {
+    const set = this.selection;
+    return this.pagedRows.reduce((acc, r) => acc + (set.has(r.id) ? 1 : 0), 0);
+  }
+
   isAllSelected(): boolean {
-    return this.rows.length > 0 && this.selection.size === this.rows.length;
+    const visible = this.pagedRows;
+    return visible.length > 0 && this.pageSelectedCount() === visible.length;
   }
 
   isSomeSelected(): boolean {
-    return this.selection.size > 0 && this.selection.size < this.rows.length;
+    const count = this.pageSelectedCount();
+    return count > 0 && count < this.pagedRows.length;
   }
 
   toggleAll(checked: boolean): void {
-    this.selection.clear();
-    if (checked) this.rows.forEach((r) => this.selection.add(r.id));
+    const visible = this.pagedRows;
+    if (checked) {
+      visible.forEach((r) => this.selection.add(r.id));
+    } else {
+      visible.forEach((r) => this.selection.delete(r.id));
+    }
   }
 
   toggleRow(row: SuggestionRow): void {
-    this.selection.has(row.id) ? this.selection.delete(row.id) : this.selection.add(row.id);
+    this.selection.has(row.id)
+      ? this.selection.delete(row.id)
+      : this.selection.add(row.id);
   }
 
-  // Inline updates (status/priority)
+  // ===== Inline updates (status/priority) — unchanged behavior =====
   updateStatus(row: SuggestionRow, status: string): void {
     if (!status) return;
     const next = status as SuggestionStatus;
@@ -84,7 +135,7 @@ export class SuggestionsTableComponent {
     this.facade.updatePriority(row.id, next);
   }
 
-  // Bulk actions on selected rows
+  // ===== Bulk actions on selected rows — unchanged behavior =====
   bulkUpdate(status: 'completed' | 'dismissed'): void {
     const ids = Array.from(this.selection);
     if (!ids.length) return;
@@ -96,7 +147,7 @@ export class SuggestionsTableComponent {
     this.selection.clear();
   }
 
-  // Guard row click when interacting with controls
+  // Guard row click when interacting with controls — unchanged
   onRowClick(row: SuggestionRow, ev?: Event): void {
     const target = ev?.target as HTMLElement | undefined;
     if (
@@ -110,7 +161,7 @@ export class SuggestionsTableComponent {
     this.rowClick.emit(row);
   }
 
-  // TrackBy for table rows
+  // TrackBy helper (kept as-is for potential use)
   trackById(_: number, r: SuggestionRow) {
     return r.id;
   }

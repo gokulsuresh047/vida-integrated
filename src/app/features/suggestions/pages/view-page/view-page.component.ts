@@ -44,6 +44,7 @@ interface SavedView {
   };
 }
 
+
 type AdvFilters = {
   type: string;
   priority: string;
@@ -60,6 +61,7 @@ const DEFAULT_ADV_FILTERS: AdvFilters = {
   dateCreated: { from: null, to: null },
   dateUpdated: { from: null, to: null },
 };
+
 
 function normalizeAdvancedFilters(input?: Partial<AdvFilters>): AdvFilters {
   const f = input ?? {};
@@ -129,6 +131,8 @@ const pickDate = (row: any, keys: string[]): any => {
 })
 export class ViewPageComponent implements OnInit, OnDestroy {
   @ViewChild('detailsDrawer', { static: false }) drawer?: MatDrawer;
+  hpExpanded = false;
+
 
   private destroy$ = new Subject<void>();
 
@@ -140,6 +144,7 @@ export class ViewPageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.facade.init();
+let hpExpanded = false;
 
     this.kpis$
       .pipe(startWith(undefined as any), pairwise(), takeUntil(this.destroy$))

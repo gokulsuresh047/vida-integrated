@@ -24,6 +24,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTableModule } from '@angular/material/table';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 
 
@@ -43,6 +44,7 @@ const routes: Routes = [{ path: '', component: ViewPageComponent }];
   imports: [
     SharedModule,
     FormsModule,
+    MatPaginatorModule,
     ReactiveFormsModule,
     MatDialogModule,
     MatButtonToggleModule,

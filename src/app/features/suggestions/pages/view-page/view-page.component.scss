@@ -237,3 +237,27 @@
 .toolbar-row { display: flex; align-items: center; gap: 12px; }
 .toolbar-row .toolbar { flex: 1 1 auto; }
 .toolbar-row .views { flex: 0 0 auto; }
+
+
+/* High Priority “more” row */
+.hp-more-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.hp-more-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.hp-toggle {
+  height: 32px;
+  line-height: 32px;
+  border-radius: 999px;
+  padding: 0 10px;
+}
