@@ -1,0 +1,244 @@
+/* Shell + background */
+:root {
+  --bg: #f7f8fb;
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-border: 1px solid rgba(17, 24, 39, 0.08);
+  --card-shadow: 0 12px 30px rgba(16, 24, 40, 0.06);
+  --ring: 0 0 0 2px rgba(59, 130, 246, 0.25);
+  --accent: #3b82f6;
+  --accent-ink: #1f2937;
+  --ink: #111827;
+  --ink-soft: #6b7280;
+}
+
+.shell {
+  height: 100vh;
+}
+
+.shell,
+mat-sidenav-content {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #eef2ff 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 20%, #e0f2fe 0%, transparent 50%),
+    var(--bg);
+}
+
+/* Single scroll region */
+.shell .mat-drawer-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.page {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Clamp horizontal overflow */
+html,
+body {
+  overflow-x: hidden;
+}
+
+.shell,
+.sidenav,
+.mat-drawer-content,
+.page {
+  overflow-x: hidden;
+}
+
+@supports (overflow: clip) {
+  .page {
+    overflow: clip auto;
+  }
+}
+
+/* Toolbar */
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: linear-gradient(180deg, #0f172a 0%, #111827 100%) !important;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+
+  .mat-mdc-toolbar-row {
+    height: 56px;
+  }
+}
+
+/* Sidenav: collapsed → expand on hover */
+.sidenav {
+  width: 80px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.68));
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(17, 24, 39, 0.06);
+  box-shadow: inset 0 -1px 0 rgba(17, 24, 39, 0.05), var(--card-shadow);
+  transition: width 0.22s ease, box-shadow 0.22s ease;
+  overflow-x: hidden;
+}
+
+.sidenav:hover {
+  width: 256px;
+}
+
+/* Brand */
+.sidenav .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px;
+  margin: 12px 10px 8px;
+  border-radius: 12px;
+  background: var(--glass);
+  border: var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 8px 20px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  justify-content: center;
+}
+
+.brand-icon {
+  font-size: 26px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: none;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+}
+
+.sidenav:hover .brand {
+  justify-content: flex-start;
+}
+
+.sidenav:hover .brand-text {
+  display: inline;
+}
+
+/* Nav list */
+.sidenav mat-nav-list {
+  padding: 6px 6px 12px;
+}
+
+/* Labels: hide collapsed, show expanded */
+.sidenav [matListItemTitle],
+.sidenav .brand-text {
+  display: none;
+}
+
+.sidenav:hover [matListItemTitle],
+.sidenav:hover .brand-text {
+  display: inline;
+}
+
+/* Items */
+.sidenav .mat-mdc-list-item {
+  height: 44px;
+  margin: 4px 6px;
+  border-radius: 12px;
+  padding-inline: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* keep icons left when collapsed */
+  text-align: left;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sidenav:hover .mat-mdc-list-item {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* Icons */
+.sidenav mat-icon[matListItemIcon] {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  color: var(--accent-ink);
+}
+
+.sidenav .mdc-list-item__start {
+  margin-right: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sidenav:hover .mdc-list-item__start {
+  margin-right: 12px;
+}
+
+/* Labels */
+.sidenav .mdc-list-item__primary-text {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.2px;
+}
+
+/* Hover + focus */
+.sidenav .mat-mdc-list-item:hover {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.sidenav .mat-mdc-list-item:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+/* Active route */
+a.mat-mdc-list-item.active {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.12), rgba(59, 130, 246, 0.1));
+  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+a.mat-mdc-list-item.active::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 62%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* Small screens */
+@media (max-width: 720px) {
+  .sidenav {
+    width: 72px;
+  }
+  .sidenav:hover {
+    width: 220px;
+  }
+  .sidenav .mat-mdc-list-item {
+    height: 42px;
+  }
+  .brand-icon {
+    font-size: 24px;
+  }
+}
+
+/* Tooltip */
+.mdc-tooltip__surface {
+  font-size: 12.5px;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+/* Only icons when collapsed */
+.sidenav:not(:hover) .mdc-list-item__primary-text { display: none; }
+.sidenav:not(:hover) .brand-text { display: none; }

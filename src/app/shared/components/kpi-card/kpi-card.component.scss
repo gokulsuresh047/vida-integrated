@@ -1,0 +1,39 @@
+/* kpi-card.component.scss — basic, clean look */
+:host { display: block; }
+
+mat-card.kpi {
+  padding: 12px 14px;
+  border-radius: 10px;
+  box-shadow: none;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  background: #fff;
+}
+
+.kpi__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.kpi__title mat-icon {
+  font-size: 20px;
+  width: 20px; height: 20px; line-height: 20px;
+  color: #6b7280;
+}
+
+.kpi__value {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #111827;
+}
+
+.kpi__meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6b7280;
+}

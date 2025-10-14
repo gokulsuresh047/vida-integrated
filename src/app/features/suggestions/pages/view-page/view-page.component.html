@@ -1,0 +1,191 @@
+<mat-drawer-container class="drawer-container">
+  <mat-drawer-content class="page-scroll">
+    <div class="suggestions-wrapper">
+      <section class="kpi-row">
+        <mat-card class="kpi-card orange">
+          <div class="kpi-label">Submitted</div>
+          <div class="kpi-value">
+            {{ (kpis$ | async)?.submitted || 0 }}
+            <span
+              class="kpi-delta"
+              [ngClass]="{ up: (kpiDelta.submitted ?? 0) > 0, down: (kpiDelta.submitted ?? 0) < 0 }"
+            >
+              <mat-icon inline>
+                {{ (kpiDelta.submitted ?? 0) >= 0 ? 'arrow_upward' : 'arrow_downward' }}
+              </mat-icon>
+              {{ (kpiDelta.submitted ?? 0) | number:'1.0-0' }}
+            </span>
+          </div>
+        </mat-card>
+
+        <mat-card class="kpi-card green">
+          <div class="kpi-label">In Progress</div>
+          <div class="kpi-value">
+            {{ (kpis$ | async)?.inProgress || 0 }}
+            <span
+              class="kpi-delta"
+              [ngClass]="{ up: (kpiDelta.inProgress ?? 0) > 0, down: (kpiDelta.inProgress ?? 0) < 0 }"
+            >
+              <mat-icon inline>
+                {{ (kpiDelta.inProgress ?? 0) >= 0 ? 'arrow_upward' : 'arrow_downward' }}
+              </mat-icon>
+              {{ (kpiDelta.inProgress ?? 0) | number:'1.0-0' }}
+            </span>
+          </div>
+        </mat-card>
+
+        <mat-card class="kpi-card blue">
+          <div class="kpi-label">Completed</div>
+          <div class="kpi-value">
+            {{ (kpis$ | async)?.completed || 0 }}
+            <span
+              class="kpi-delta"
+              [ngClass]="{ up: (kpiDelta.completed ?? 0) > 0, down: (kpiDelta.completed ?? 0) < 0 }"
+            >
+              <mat-icon inline>
+                {{ (kpiDelta.completed ?? 0) >= 0 ? 'arrow_upward' : 'arrow_downward' }}
+              </mat-icon>
+              {{ (kpiDelta.completed ?? 0) | number:'1.0-0' }}
+            </span>
+          </div>
+        </mat-card>
+      </section>
+
+      <section class="row-2">
+        <mat-card class="chart-card">
+          <app-suggestions-trend></app-suggestions-trend>
+        </mat-card>
+
+        <mat-card class="high-card">
+          <mat-card-header>
+            <mat-card-title>High Priority Employees</mat-card-title>
+            <mat-card-subtitle>Pending / In Progress</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <div class="hp-list" *ngIf="highPriority$ | async as hp; else nohp">
+              <div class="hp-item" *ngFor="let e of hp">
+                <div class="avatar">{{ e.name[0] }}</div>
+                <div class="meta">
+                  <div class="name">{{ e.name }}</div>
+                  <div class="dept">{{ e.dept }}</div>
+                </div>
+                <div class="count">
+                  <mat-chip appearance="filled" color="warn">{{ e.count }} high</mat-chip>
+                </div>
+              </div>
+            </div>
+
+            <ng-template #nohp>
+              <div class="empty">No high priority items.</div>
+            </ng-template>
+          </mat-card-content>
+        </mat-card>
+      </section>
+
+      <section class="table-section">
+        <!-- Row that holds the toolbar (left) and saved-views group (right) on the same line -->
+        <div class="toolbar-row" style="display:flex; align-items:center; gap:12px;">
+          <!-- Left: main toolbar -->
+          <div class="toolbar" style="flex: 1 1 auto;">
+            <!-- Search -->
+            <div class="icon-field" [class.expanded]="showSearch">
+              <button
+                mat-icon-button
+                (click)="toggleSearch()"
+                [attr.aria-expanded]="showSearch"
+                aria-label="Toggle search"
+              >
+                <mat-icon>search</mat-icon>
+              </button>
+              <mat-form-field appearance="outline" *ngIf="showSearch">
+                <mat-label>Search</mat-label>
+                <input matInput [formControl]="search" placeholder="Text or employee" />
+              </mat-form-field>
+            </div>
+
+            <!-- Filters -->
+            <div class="icon-field" [class.expanded]="showFilters">
+              <button
+                mat-icon-button
+                (click)="toggleFilters()"
+                [attr.aria-expanded]="showFilters"
+                aria-label="Toggle filters"
+              >
+                <mat-icon>tune</mat-icon>
+              </button>
+              <div class="filters" *ngIf="showFilters">
+                <mat-form-field appearance="outline">
+                  <mat-label>Status</mat-label>
+                  <mat-select [formControl]="status" aria-label="Filter by status">
+                    <mat-option value="all">All</mat-option>
+                    <mat-option value="pending">Pending</mat-option>
+                    <mat-option value="in_progress">In Progress</mat-option>
+                    <mat-option value="completed">Completed</mat-option>
+                    <mat-option value="dismissed">Dismissed</mat-option>
+                    <mat-option value="overdue">Overdue</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <!-- New Suggestion -->
+            <div class="toolbar-right">
+              <button mat-flat-button color="primary" class="new-btn" (click)="openNewSuggestion()">
+                New Suggestion
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: saved views group (outside toolbar, same line) -->
+          <div class="views" style="flex: 0 0 auto; display:flex; align-items:center; gap:10px;">
+            <button mat-stroked-button (click)="saveCurrentView()">
+              <mat-icon>bookmark_add</mat-icon>
+              <span>Save View</span>
+            </button>
+
+            <mat-form-field appearance="outline" class="pill views-select">
+              <mat-icon matPrefix>bookmark</mat-icon>
+              <mat-label>Saved views</mat-label>
+              <mat-select
+                [value]="selectedViewId"
+                (selectionChange)="onSelectView($event.value)"
+                [panelClass]="'views-panel'"
+                placeholder="Choose a view"
+              >
+                <mat-option *ngFor="let v of savedViews" [value]="v.id">
+                  {{ v.name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <button
+              mat-icon-button
+              matTooltip="Delete selected view"
+              (click)="deleteSelectedView()"
+              [disabled]="!selectedViewId"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <app-advanced-filters (apply)="applyAdvancedFilters($event)"></app-advanced-filters>
+
+        <app-suggestions-table
+          [rows]="(rows$ | async) || []"
+          (rowClick)="openDetails($event)"
+        ></app-suggestions-table>
+      </section>
+    </div>
+  </mat-drawer-content>
+
+  <mat-drawer #detailsDrawer position="end" mode="over" [autoFocus]="false" class="details-drawer">
+    <app-suggestion-details-drawer
+      [row]="selected$ | async"
+      (close)="closeDetails()"
+      (updateStatus)="facade.updateStatus($event.id, $event.status)"
+      (updatePriority)="facade.updatePriority($event.id, $event.priority)"
+    ></app-suggestion-details-drawer>
+  </mat-drawer>
+</mat-drawer-container>

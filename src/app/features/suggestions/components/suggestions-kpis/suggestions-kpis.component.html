@@ -1,0 +1,8 @@
+<div class="kpi-row" *ngIf="kpis">
+  <app-kpi-card [title]="'Pending'"    [value]="kpis.pending"   [icon]="'schedule'"    [meta]="'↑ 3% this week'"></app-kpi-card>
+  <app-kpi-card [title]="'Completed'"  [value]="kpis.completed" [icon]="'check_circle'" [meta]="'↑ 5% since last week'"></app-kpi-card>
+  <app-kpi-card [title]="'Overdue'"    [value]="kpis.overdue"   [icon]="'warning'"      [meta]="'Avg. resolution 5d'"></app-kpi-card>
+</div>
+
+
+

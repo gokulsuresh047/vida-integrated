@@ -1,0 +1,183 @@
+.page {
+    --page-pad: clamp(14px, 2.2vw, 28px);
+    --card-radius: 20px;
+    --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    --border: 1px solid rgba(17, 24, 39, 0.06);
+    padding: var(--page-pad);
+}
+
+.page-head {
+    max-width: 1100px;
+    margin: 0 auto calc(var(--page-pad) * 0.8);
+    text-align: center;
+
+    h1 {
+        margin: 0 0 6px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        font-size: clamp(22px, 2.2vw + 10px, 34px);
+    }
+
+    p {
+        margin: 0;
+        color: #6b7280;
+        font-size: clamp(13px, 1.1vw + 8px, 16px);
+    }
+}
+
+.grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(12px, 1.8vw, 22px);
+}
+
+.assess-card {
+    position: relative;
+    overflow: clip;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    border: var(--border);
+    background: #ffffff;
+    padding: clamp(14px, 1.6vw, 20px);
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-height: 220px;
+    isolation: isolate;
+    transform: translateY(0);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+        border-color: rgba(17, 24, 39, 0.12);
+    }
+
+    .card-bg {
+        position: absolute;
+        inset: 0;
+        background: var(--card-bg, linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%));
+        opacity: 0.5;
+        z-index: -1;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.35));
+        backdrop-filter: blur(8px);
+        z-index: -1;
+    }
+}
+
+.card-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: center;
+}
+
+.icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(17, 24, 39, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 14px rgba(0, 0, 0, 0.06);
+
+    mat-icon {
+        font-size: 26px;
+        width: 26px;
+        height: 26px;
+        color: #1f2937;
+    }
+}
+
+.t .title {
+    margin: 0 0 4px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-size: clamp(16px, 1.1vw + 10px, 20px);
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        font-size: 12px;
+        border-radius: 999px;
+        background: rgba(17, 24, 39, 0.06);
+        border: 1px solid rgba(17, 24, 39, 0.08);
+        color: #374151;
+
+        &::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
+        }
+    }
+}
+
+.desc {
+    margin: 0;
+    color: #374151;
+    line-height: 1.35;
+    font-size: clamp(13px, 0.9vw + 9px, 15px);
+    min-height: 3.2em;
+}
+
+.actions {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    button[mat-flat-button],
+    button[mat-stroked-button] {
+        border-radius: 999px;
+        padding-inline: 14px;
+        line-height: 36px;
+
+        mat-icon {
+            margin-right: 6px;
+        }
+    }
+
+    button[mat-stroked-button] {
+        border-color: rgba(17, 24, 39, 0.16);
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(4px);
+    }
+}
+
+@media (max-width: 420px) {
+    .icon-wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+}
+
+:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.6);
+    outline-offset: 2px;
+    border-radius: 12px;
+}

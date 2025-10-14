@@ -1,0 +1,89 @@
+.table-wrapper {
+  border-radius: 10px;
+}
+
+table.suggestions-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+table.suggestions-table th,
+table.suggestions-table td {
+  padding: 8px 12px;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+table.suggestions-table th {
+  color: #64748b;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+table.suggestions-table tr.mat-row:hover {
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+table.suggestions-table .desc {
+  display: grid;
+  gap: 2px;
+  max-width: 360px;
+}
+
+table.suggestions-table .desc .text {
+  font-weight: 500;
+}
+
+table.suggestions-table .desc .meta {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Compact selects */
+table.suggestions-table .compact.mat-mdc-select {
+  --mdc-filled-text-field-container-height: 36px;
+  --mat-select-trigger-text-size: 13px;
+  width: 160px;
+}
+
+/* Floating bulk toolbar */
+.bulk-toolbar.floating {
+  position: sticky;
+  bottom: 12px;
+  z-index: 3;
+  margin: 12px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  max-width: 720px;
+  background: #111827;
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+
+.bulk-toolbar .spacer {
+  flex: 1;
+}
+
+/* Clickable row affordance */
+table.suggestions-table .mat-mdc-row {
+  cursor: pointer;
+  transition: background-color 120ms ease-in-out;
+}
+
+table.suggestions-table .mat-mdc-row:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Preserve default cursor on interactive elements within rows */
+table.suggestions-table .mat-mdc-row .mat-mdc-checkbox,
+table.suggestions-table .mat-mdc-row .mat-mdc-select,
+table.suggestions-table .mat-mdc-row button,
+table.suggestions-table .mat-mdc-row a {
+  cursor: default;
+}

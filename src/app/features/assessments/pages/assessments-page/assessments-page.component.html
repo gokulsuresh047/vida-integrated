@@ -1,0 +1,40 @@
+<div class="page">
+    <header class="page-head">
+        <h1>Wellbeing & MSK Assessments</h1>
+        <p>Explore guided exercises and quick self-assessments to support a healthier workspace.</p>
+    </header>
+
+    <section class="grid">
+        <mat-card class="assess-card mat-elevation-z2" *ngFor="let c of cards" [style.--card-bg]="c.bg"
+            [attr.aria-label]="c.title">
+            <div class="card-bg"></div>
+
+            <div class="card-head">
+                <div class="icon-wrap" aria-hidden="true">
+                    <mat-icon>{{ c.icon }}</mat-icon>
+                </div>
+
+                <div class="t">
+                    <h3 class="title">{{ c.title }}</h3>
+                    <div class="meta">
+                        <span class="pill">{{ c.subtitle }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="desc">{{ c.desc }}</p>
+
+            <div class="actions">
+                <button mat-flat-button color="primary" (click)="take(c.key)">
+                    <mat-icon>play_circle</mat-icon>
+                    <span>Take Assessment</span>
+                </button>
+
+                <button mat-stroked-button (click)="invite(c.key)" matTooltip="Send invite to a teammate">
+                    <mat-icon>person_add</mat-icon>
+                    <span>Invite Employee</span>
+                </button>
+            </div>
+        </mat-card>
+    </section>
+</div>

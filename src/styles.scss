@@ -1,1 +1,49 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --accent: #0ea5e9;
+  --accent-hover: #0284c7;
+  --card-bg: #ffffff;
+  --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+}
+
+body {
+  background: #f9fafb;
+  font-family: 'Inter', 'Roboto', sans-serif;
+}
+
+/* ---- Single-scroll layout ------------------------------------------------ */
+html, body {
+  height: 100%;
+  margin: 0;
+  /* The window itself should NOT scroll when using a Material container: */
+  overflow: hidden;
+}
+
+app-root,
+.app-shell,
+mat-drawer-container,        /* or mat-sidenav-container if you use it elsewhere */
+mat-drawer-content {
+  height: 100%;
+}
+
+/* The only scrolling area for pages that use mat-drawer-content */
+.page-scroll {
+  height: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Drawers should not create extra scrollbars unless content really overflows */
+mat-drawer {
+  overflow: auto;
+}
+
+/* MDC cards shouldn’t clamp content and spawn inner scrollbars */
+.mat-mdc-card-content {
+  overflow: visible;
+}
+
+
+

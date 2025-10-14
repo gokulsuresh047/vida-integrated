@@ -1,0 +1,22 @@
+.adv-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: start;
+}
+
+.date-range {
+    display: contents;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    grid-column: 1 / -1;
+}
+
+.adv-expansion {
+    border-radius: 12px;
+    overflow: hidden;
+}

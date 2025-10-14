@@ -1,0 +1,85 @@
+<div class="trend-grid" *ngIf="view$ | async as v">
+  <!-- Donut chart -->
+  <div class="chart-wrap">
+    <svg
+      class="donut"
+      viewBox="0 0 120 120"
+      preserveAspectRatio="xMidYMid meet"
+      [style.transform]="'rotate(' + v.spinDeg + 'deg)'"
+    >
+      <!-- Outer track -->
+      <circle cx="60" cy="60" r="50" class="track-outer"></circle>
+
+      <!-- Outer segments (status breakdown) -->
+      <ng-container *ngFor="let s of v.outer">
+        <circle
+          cx="60"
+          cy="60"
+          r="50"
+          class="seg seg-{{ s.key }}"
+          [attr.stroke-dasharray]="s.len + ' ' + s.rest"
+          [attr.stroke-dashoffset]="-s.offset"
+        ></circle>
+      </ng-container>
+
+      <!-- Inner track -->
+      <circle cx="60" cy="60" r="34" class="track-inner"></circle>
+
+      <!-- Inner arc (completed %) -->
+      <circle
+        cx="60"
+        cy="60"
+        r="34"
+        class="inner-completed"
+        [attr.stroke-dasharray]="(v.innerPct / 100) * 2 * 3.14159 * 34 + ' ' + (2 * 3.14159 * 34)"
+        [attr.stroke-dashoffset]="0"
+      ></circle>
+
+      <!-- Center labels (counter-rotated text) -->
+      <g class="center">
+        <text x="60" y="54" class="pct" text-anchor="middle">
+          {{ v.total ? (v.innerPct | number : '1.0-0') : 0 }}%
+        </text>
+        <text x="60" y="70" class="sub" text-anchor="middle">completed</text>
+      </g>
+    </svg>
+
+    <div class="caption">
+      Total Suggestions: <strong>{{ v.total }}</strong>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="row">
+      <span class="dot pending"></span>
+      <span>Pending</span>
+      <span class="spacer"></span>
+      <strong>{{ v.by.pending }}</strong>
+    </div>
+    <div class="row">
+      <span class="dot in_progress"></span>
+      <span>In Progress</span>
+      <span class="spacer"></span>
+      <strong>{{ v.by.in_progress }}</strong>
+    </div>
+    <div class="row">
+      <span class="dot completed"></span>
+      <span>Completed</span>
+      <span class="spacer"></span>
+      <strong>{{ v.by.completed }}</strong>
+    </div>
+    <div class="row">
+      <span class="dot dismissed"></span>
+      <span>Dismissed</span>
+      <span class="spacer"></span>
+      <strong>{{ v.by.dismissed }}</strong>
+    </div>
+    <div class="row">
+      <span class="dot overdue"></span>
+      <span>Overdue</span>
+      <span class="spacer"></span>
+      <strong>{{ v.by.overdue }}</strong>
+    </div>
+  </div>
+</div>

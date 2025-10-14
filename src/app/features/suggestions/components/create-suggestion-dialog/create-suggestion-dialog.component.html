@@ -1,0 +1,63 @@
+<div class="accent"></div>
+
+<div class="dlg-header">
+    <h2 class="title">New Suggestion</h2>
+    <button mat-icon-button mat-dialog-close aria-label="Close">
+        <mat-icon>close</mat-icon>
+    </button>
+</div>
+
+<mat-dialog-content class="dlg-content">
+    <form [formGroup]="form" class="form-grid" autocomplete="off">
+        <mat-form-field appearance="outline" class="dense">
+            <mat-label>Employee</mat-label>
+            <mat-select formControlName="employeeId" required>
+                <mat-option *ngFor="let e of employees" [value]="e.id">
+                    {{ e.name }}
+                </mat-option>
+            </mat-select>
+            <mat-hint>Who is this for?</mat-hint>
+            <mat-error>Select an employee</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="dense">
+            <mat-label>Type</mat-label>
+            <mat-select formControlName="type" required>
+                <mat-option value="exercise">Exercise</mat-option>
+                <mat-option value="equipment">Equipment</mat-option>
+                <mat-option value="behavioural">Behavioural</mat-option>
+                <mat-option value="lifestyle">Lifestyle</mat-option>
+            </mat-select>
+            <mat-error>Pick a type</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="dense">
+            <mat-label>Priority</mat-label>
+            <mat-select formControlName="priority" required>
+                <mat-option value="high"><span class="pill high">High</span></mat-option>
+                <mat-option value="medium"><span class="pill medium">Medium</span></mat-option>
+                <mat-option value="low"><span class="pill low">Low</span></mat-option>
+            </mat-select>
+            <mat-error>Pick a priority</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span-2">
+            <mat-label>Description</mat-label>
+            <textarea matInput rows="3" formControlName="description"
+                placeholder="e.g. 10-minute wrist and forearm routine each morning"></textarea>
+            <mat-error>Write at least 6 characters</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span-2">
+            <mat-label>Notes (optional)</mat-label>
+            <textarea matInput rows="2" formControlName="notes"></textarea>
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dlg-actions sticky-actions">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="save()">
+        Create
+    </button>
+</mat-dialog-actions>

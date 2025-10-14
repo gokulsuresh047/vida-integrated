@@ -1,0 +1,80 @@
+<!-- Assessments strip -->
+<section class="dash-section">
+  <div class="sec-head">
+    <h2>Assessments</h2>
+
+    <div class="sec-actions">
+      <button mat-icon-button class="nav-btn" aria-label="Scroll left" (click)="scroll(-1)">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <button mat-icon-button class="nav-btn" aria-label="Scroll right" (click)="scroll(1)">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="assess-wrap">
+    <div #rail class="assess-rail" tabindex="0" aria-label="Assessments (horizontal scroll)">
+      <mat-card *ngFor="let c of cards"
+                class="assess-pill mat-elevation-z2"
+                [style.--card-bg]="c.bg"
+                (click)="start(c.key)"
+                role="button"
+                [attr.aria-label]="c.title"
+                tabindex="0">
+        <div class="pill-bg"></div>
+        <div class="pill-body">
+          <div class="icon-wrap"><mat-icon>{{ c.icon }}</mat-icon></div>
+          <div class="text">
+            <div class="title">{{ c.title }}</div>
+            <div class="sub">{{ c.subtitle }}</div>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+
+    <!-- small bottom-right button -->
+    <a mat-mini-fab color="primary"
+       class="all-fab"
+       routerLink="/assessments"
+       matTooltip="All assessments">
+      <mat-icon>view_list</mat-icon>
+    </a>
+  </div>
+</section>
+
+<!-- Analytics placeholders -->
+<section class="dash-section">
+  <div class="sec-head">
+    <h2>Analytics</h2>
+  </div>
+
+  <div class="analytics-grid">
+    <div class="kpi-row" *ngIf="analytics$ | async as a">
+  <app-kpi-card
+    title="Completion rate"
+    [value]="percentStr(a.completionRate)"
+    icon="task_alt"
+    meta="Last 30 days">
+  </app-kpi-card>
+
+  <app-kpi-card
+    title="Active suggestions"
+    [value]="a.active"
+    icon="schedule"
+    meta="Currently in progress">
+  </app-kpi-card>
+
+  <app-kpi-card
+    title="Total suggestions"
+    [value]="a.total "
+    icon="inventory_2"
+    meta="All time">
+  </app-kpi-card>
+</div>
+
+    <mat-card class="analytic-card wide">
+      <div class="placeholder-chart">Wellbeing score trend (placeholder)</div>
+    </mat-card>
+  </div>
+</section>

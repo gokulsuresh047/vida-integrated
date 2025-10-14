@@ -1,0 +1,68 @@
+<h2 mat-dialog-title class="dlg-title">
+  <mat-icon>person_add</mat-icon>
+  Invite employees
+</h2>
+
+<mat-dialog-content class="dlg-content">
+  <!-- Selected chips -->
+  <div class="chip-row" *ngIf="selectedIds.value.length">
+    <mat-chip-set aria-label="Selected employees">
+      <mat-chip
+        *ngFor="let e of selectedModels; trackBy: trackById"
+        [removable]="true"
+        (removed)="remove(e.id)">
+        <span class="chip-avatar">{{ initials(e.name) }}</span>
+        {{ e.name }}
+        <mat-icon matChipRemove>close</mat-icon>
+      </mat-chip>
+    </mat-chip-set>
+  </div>
+
+  <!-- Type-ahead input -->
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Search by name or department</mat-label>
+    <input
+      type="text"
+      matInput
+      [formControl]="query"
+      [matAutocomplete]="auto"
+      (keydown.enter)="pickFirstIfExact()"
+      placeholder="Start typing… (e.g., “Alex” or “Finance”)" />
+    <button mat-icon-button matSuffix *ngIf="query.value" (click)="query.setValue('')" aria-label="Clear">
+      <mat-icon>close</mat-icon>
+    </button>
+    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="select($event.option.value)">
+      <mat-option
+        *ngFor="let e of (suggested$ | async) || []; trackBy: trackById"
+        [value]="e.id">
+        <div class="opt">
+          <div class="avatar">{{ initials(e.name) }}</div>
+          <div class="meta">
+            <div class="name">{{ e.name }}</div>
+            <div class="dept">{{ e.department }}</div>
+          </div>
+          <mat-chip *ngIf="isSelected(e.id)" class="sel-chip" color="primary" selected>Selected</mat-chip>
+        </div>
+      </mat-option>
+      <mat-option *ngIf="(suggested$ | async)?.length === 0" disabled>
+        No matches
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <!-- Small helper -->
+  <div class="hint">
+    Press <kbd>Enter</kbd> to add the top match. Use Backspace to clear the query.
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dlg-actions">
+  <button mat-button (click)="close()">Cancel</button>
+  <button
+    mat-flat-button
+    color="primary"
+    [disabled]="selectedIds.value.length === 0"
+    (click)="confirm()">
+    Send invites ({{ selectedIds.value.length }})
+  </button>
+</mat-dialog-actions>

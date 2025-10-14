@@ -1,0 +1,74 @@
+:host {
+  display: block;
+  min-width: 520px;
+}
+@media (max-width: 640px) { :host { min-width: 0; width: 100%; } }
+
+.dlg-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+.dlg-content {
+  display: grid;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.full { width: 100%; }
+
+.chip-row {
+  padding: 4px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  border: 1px solid rgba(17,24,39,.06);
+}
+
+mat-chip {
+  --mdc-chip-container-height: 28px;
+  border-radius: 999px !important;
+  font-weight: 600;
+}
+
+.chip-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 11px;
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.opt {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.opt .avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #eef2ff; color: #4338ca; font-weight: 800;
+}
+.opt .meta { line-height: 1.1; }
+.opt .name { font-weight: 700; }
+.opt .dept { font-size: 12px; color: #6b7280; }
+.sel-chip { height: 20px; border-radius: 999px; font-size: 10px; }
+
+.hint {
+  color: #6b7280;
+  font-size: 12px;
+  margin-top: -4px;
+}
+
+.dlg-actions {
+  padding-top: 8px;
+  border-top: 1px solid rgba(17,24,39,.06);
+}

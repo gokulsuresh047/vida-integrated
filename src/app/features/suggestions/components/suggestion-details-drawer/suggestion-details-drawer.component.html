@@ -1,0 +1,86 @@
+<header class="drawer-header" *ngIf="row as r">
+    <div class="who">
+        <div class="avatar" aria-hidden="true">{{ initials(r.employeeName) }}</div>
+        <div class="meta">
+            <div class="name">{{ r.employeeName }}</div>
+            <div class="dept">{{ r.department }}</div>
+        </div>
+    </div>
+
+    <button mat-icon-button (click)="close.emit()" aria-label="Close details">
+        <mat-icon>close</mat-icon>
+    </button>
+</header>
+
+<section class="drawer-body" *ngIf="row as r; else empty">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>Summary</mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="summary">
+            <div class="desc">
+                <mat-icon aria-hidden="true">lightbulb</mat-icon>
+                <p>{{ r.description }}</p>
+            </div>
+
+            <div class="chips">
+                <span class="chip">{{ r.status | titlecase }}</span>
+                <span class="chip">{{ r.priority | titlecase }}</span>
+            </div>
+
+            <div class="actions">
+                <button class="btn" (click)="onStatusChange('in_progress')">In Progress</button>
+                <button class="btn" (click)="onStatusChange('completed')">Complete</button>
+                <button class="btn" (click)="onStatusChange('dismissed')">Dismiss</button>
+                <span class="spacer"></span>
+            </div>
+            <div class="actions">
+
+                <button class="btn" (click)="onPriorityChange('high')">High</button>
+                <button class="btn" (click)="onPriorityChange('medium')">Medium</button>
+                <button class="btn" (click)="onPriorityChange('low')">Low</button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card *ngIf="r.notes">
+        <mat-card-header>
+            <mat-card-title>Notes</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <p class="note">{{ r.notes }}</p>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>History</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <ul class="list">
+                <li *ngIf="r.dateCreated"><span>Created</span><time>{{ r.dateCreated | date:'medium' }}</time></li>
+                <li *ngIf="r.dateUpdated"><span>Updated</span><time>{{ r.dateUpdated | date:'medium' }}</time></li>
+                <li *ngIf="r.dateCompleted"><span>Completed</span><time>{{ r.dateCompleted | date:'medium' }}</time>
+                </li>
+            </ul>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>Add a comment</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="comment">
+                <textarea #commentBox rows="3" placeholder="Add context, next steps, or blockers…"></textarea>
+                <button class="btn primary" (click)="submitComment(commentBox)">Post</button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</section>
+
+<ng-template #empty>
+    <section class="empty">
+        <p>Select a suggestion to view details.</p>
+    </section>
+</ng-template>
